@@ -82,6 +82,60 @@ button[aria-pressed=true]:not(.round):after{content:'✓';position:absolute;top:
 #room .board:before{content:'1  2  3';position:absolute;left:8%;bottom:12%;color:#ffffff82;font:italic 16rem cursive;transform:rotate(-7deg)}
 #room .board:after{content:'';position:absolute;right:12%;bottom:0;width:24rem;height:5rem;border-radius:3rem;background:#fff9ed;box-shadow:-29rem 0 #ffd283}
 #room .window{background-color:#b5eaff}
+
+#modes {
+ position:absolute; top:89%; width:78%; left:11%; display:flex;
+ border-radius:26rem; padding:4rem; background:#fff7e4; box-shadow:0 4rem #ce8053;
+}
+#modes button {flex:1; height:43rem; font-size:18rem; border-radius:22rem}
+#modes button[aria-pressed=true]:not(.round) {background:#6a44da!important; color:white; box-shadow:none!important}
+#modes button[aria-pressed=true]:after,#snacks button[aria-pressed=true]:after {display:none}
+.ordering #friends,.ordering #mat,.served #counter {display:none}
+.ordering #action {z-index:2}
+.ordering .table {top:42%}
+#play.ordering .boardText {top:5%; height:8%; font-size:23rem; padding:0 64rem}
+#desks {
+ position:absolute; top:14%; left:9rem; right:9rem; height:50%;
+ display:flex; flex-wrap:wrap; justify-content:center; align-content:center;
+ gap:10rem; touch-action:none;
+}
+.desk {
+ width:calc((100% - 21rem)/3); height:calc(50% - 5rem);
+ border-radius:24rem; background:linear-gradient(180deg,#ffffff6e,#ffffff10),var(--desk);
+ border:3rem solid white; box-shadow:0 4rem #99492961;
+ display:flex; flex-direction:column; align-items:center; padding-top:5rem;
+ position:relative;
+}
+#desks[data-count="4"] .desk {width:43%}
+#desks[data-count="3"] .desk {height:75%; max-height:238rem}
+#desks[data-count="2"] .desk {width:46%; height:80%; max-height:270rem}
+#desks[data-count="1"] .desk {width:62%; height:96%; max-height:320rem}
+.desk canvas {width:100%; flex:1; min-height:0; object-fit:contain; object-position:bottom}
+.desk strong {font-size:17rem; background:#fff9ed; border-radius:0 0 20rem 20rem; width:100%; line-height:1.42}
+.bubble {
+ background:white; width:76%; height:37%; max-height:104rem; border-radius:20rem; display:grid;
+ place-items:center; position:relative; box-shadow:0 3rem #54326235; font-size:16rem;
+}
+.bubble:after {content:''; position:absolute; bottom:-7rem; left:30%; border-top:10rem solid white; border-right:12rem solid transparent}
+.bubble img {width:100%;height:100%;position:absolute;object-fit:contain;padding:2rem}
+.hover {outline:5rem solid #6540dd; transform:scale(1.035)}
+.happy {background:#65e7b8}
+.happy .bubble {color:#14624f; animation:pop .38s}
+.plate {position:absolute;right:4rem;bottom:22rem;width:34%;max-width:53rem;background:white;border-radius:50%;padding:3rem;animation:pop .4s}
+.retry {animation:wiggle .42s}
+@keyframes wiggle {25% {transform:rotate(-9deg)} 70% {transform:rotate(9deg)}}
+#counter {position:absolute; left:9rem;right:9rem;top:66%;bottom:2%;background:#fff9ea;border-radius:26rem;box-shadow:0 5rem #cc794f;display:flex;flex-direction:column;padding:10rem 13rem 14rem}
+#hint {text-align:center;font-size:18rem;min-height:35rem;display:grid;place-items:center;margin-bottom:4rem}
+#snacks {display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(0,1fr);gap:9rem;flex:1;min-height:0;touch-action:none}
+#snacks button {position:relative;touch-action:none;background:#ffe3ae;border-radius:19rem;box-shadow:0 3rem #e6b779}
+#snacks button:nth-child(2n){background:#ffdcea;box-shadow:0 3rem #efb2d8}
+#snacks button:nth-child(3n){background:#d2f4fb;box-shadow:0 3rem #9bd4d9}
+#snacks img {pointer-events:none;position:absolute;inset:5%;width:90%;height:90%;object-fit:contain}
+#snacks button:disabled {background:#b6f4d9;box-shadow:none}
+#snacks button:disabled img {visibility:hidden}
+#snacks button:disabled:before {content:'✓';font:bold 30rem sans-serif;color:#187457}
+#moving {width:72rem;height:72rem;pointer-events:none;position:fixed;z-index:5;transform:translate(-50%,-85%);filter:drop-shadow(0 6rem 3rem #62366260)}
+#orders {position:absolute; inset:0}
 </style>
 <main>
  <div id="room" aria-hidden="true">
@@ -94,7 +148,7 @@ button[aria-pressed=true]:not(.round):after{content:'✓';position:absolute;top:
   <div class="flags"></div>
  </div>
  <section id="intro">
-<a download="DadosMagicos.apk" href="./DadosMagicos.apk" style="position:absolute;top:12rem;left:8rem;text-align:center;border-radius:14rem;background:white;box-shadow:0 3rem #df955e;color:#543d89;text-decoration:none;font-size:13rem;padding:7rem 5rem;z-index:1">Descargar<br>Android</a>
+<a download="DadosMagicos.apk" href="./DadosMagicos.apk?v=2" style="position:absolute;top:12rem;left:8rem;text-align:center;border-radius:14rem;background:white;box-shadow:0 3rem #df955e;color:#543d89;text-decoration:none;font-size:13rem;padding:7rem 5rem;z-index:1">Descargar<br>Android</a>
   <div class="logo" aria-label="Dados Mágicos"><div>DADOS</div><div>MÁGICOS</div></div>
   <div class="card">
    <h2>¿Cómo te identificas?</h2>
@@ -112,6 +166,17 @@ button[aria-pressed=true]:not(.round):after{content:'✓';position:absolute;top:
   <canvas id="action"></canvas>
   <button id="roll" aria-label="Lanzar el dado"></button>
   <div id="prompt">¡Toca el dado!</div>
+  <div id="modes" role="group" aria-label="Modo de juego" hidden>
+   <button id="requests" aria-pressed="true">Pedidos</button>
+   <button id="free" aria-pressed="false">Juego libre</button>
+  </div>
+  <div id="orders" hidden>
+   <div id="desks"></div>
+   <div id="counter">
+    <div id="hint" role="status"></div>
+    <div id="snacks"></div>
+   </div>
+  </div>
   <div id="tray" hidden></div>
   <div id="menu" hidden>
    <div class="row"><h2 id="count" aria-live="polite"></h2><button id="undo">Deshacer</button></div>
@@ -171,8 +236,9 @@ function star(c,x,y,size,color){
  shape(c,'M0 -10 Q2 -4 3 -3 L10 -2 L5 3 L6 10 L0 6 L-6 10 L-5 3 L-10 -2 L-3 -3 Z',color);
  c.restore();
 }
-function child(c,id,x,y,size,pose=0,joy=false,blink=false){
- const [,skin,hair,shirt,accent]=children[id];
+const guest=['Colombia','#df9261','#612c25','#7854e8','#8bfff0'];
+function child(c,id,x,y,size,pose=0,joy=false,blink=false,clap=0){
+ const [,skin,hair,shirt,accent]=children[id]||guest;
  c.save();
  c.translate(x,y);
  c.scale(size,size);
@@ -198,6 +264,7 @@ function child(c,id,x,y,size,pose=0,joy=false,blink=false){
  dot(0,43,12,10,tint(skin,-12));
  star(c,0,74,10,accent);
  for(const side of [-1,1]){
+  if(!clap){
   const arm=side===1?pose:(joy?pose:0);
   c.save();
   c.translate(side*29,60);
@@ -207,6 +274,7 @@ function child(c,id,x,y,size,pose=0,joy=false,blink=false){
   dot(0,34,10,11,face);
   dot(-side*7,30,5,6,skin);
   c.restore();
+  }
   dot(side*42,10,10,12,skin);
   dot(side*43,10,5,6,tint(skin,-29));
  }
@@ -233,7 +301,10 @@ function child(c,id,x,y,size,pose=0,joy=false,blink=false){
    paint('M-47 -16 Q-47 -63 1 -61 Q44 -59 48 -21 Z',top);
    paint('M-48 -16 Q-28 -25 56 -22 Q65 -17 54 -13 L-45 -10 Z',accent);
    star(c,0,-40,10,'white');
-  } else paint('M-43 -21 Q-3 -59 42 -20',accent,6);
+  } else {
+   paint('M-43 -21 Q-3 -59 42 -20',accent,6);
+   if(id===6)star(c,-31,-36,12,'#ffdf61');
+  }
  }
  for(const s of [-1,1]){
   const eye=s*19;
@@ -257,6 +328,14 @@ function child(c,id,x,y,size,pose=0,joy=false,blink=false){
  dot(0,16,3,2,tint(skin,-22));
  paint('M-10 23 Q0 26 10 23 Q8 35 0 35 Q-8 35 -10 23',ink);
  paint('M-6 31 Q0 27 6 31 Q0 37 -6 31','#ff7990');
+ if(clap){
+  for(const side of [-1,1]){
+   const hand=side*(26-18*clap);
+   paint('M'+side*29+' 58 Q'+side*48+' 86 '+hand+' 61',skin,15);
+   dot(side*31,62,11,12,shirt);
+   dot(hand,58,10,14,skin,.4*side);
+  }
+ }
  c.restore();
 }
 function die(c,x,y,size,value,rotation=0){
@@ -400,16 +479,28 @@ function updateTray(){
 byId('undo').onclick=()=>{chosen.pop();updateTray();chime([330])};
 function show(next){
  phase=next;startTime=performance.now();
+ const ordering=next==='orders'||next==='served';
+ byId('orders').hidden=!ordering;
+ byId('modes').hidden=next!=='ready';
+ byId('play').classList.toggle('ordering',ordering);
+ byId('play').classList.toggle('served',next==='served');
+ if(!ordering)clearOrders();
  byId('intro').hidden=next!=='intro';
  byId('play').hidden=next==='intro';
  byId('play').classList.toggle('choosing',next==='choose');
  byId('menu').hidden=byId('tray').hidden=next!=='choose';
- byId('finish').hidden=next!=='done';
+ byId('finish').hidden=next!=='done'&&next!=='served';
  byId('roll').hidden=byId('prompt').hidden=next!=='ready';
  byId('message').textContent={
   ready:['¡Lista para jugar!','¡Listo para jugar!','¡Es tu turno!','¡Es tu turno!','¡Es tu turno!'][identity],
   toss:'¡Ahí va!',land:'¡Salió el '+result+'!',share:'¡A repartir!',done:'¡Gracias!'
  }[next]||'';
+ if(next==='orders')makeOrders();
+ if(next==='served'){
+  byId('message').textContent='¡Lo lograste!';
+  byId('thanks').textContent=result===1?'¡Pedido entregado!':'¡Entregaste los '+result+' pedidos!';
+  chime([523,659,784,1047]);
+ }
  if(next==='choose')updateTray();
  if(next==='done'){
   byId('thanks').textContent=result===6?'¡Un snack para cada quien!':'Compartiste '+result+(result===1?' snack':' snacks')+' ✨';
@@ -491,7 +582,7 @@ function drawRoll(time,elapsed,pose){
  if(phase==='land'){
   face=result;angle=0;
   y=base-20*Math.abs(Math.sin(elapsed*.017))*clamp(1-elapsed/440);
-  if(elapsed>1150){show('choose');return}
+  if(elapsed>1150){show(requestMode?'orders':'choose');return}
  }
  ellipse(action,195,base+62,54,11,'#156b7f55');
  for(let i=0;i<6;i++){
@@ -520,7 +611,10 @@ function distribute(elapsed,locations){
   }
  }
  if(!done&&elapsed>end+350)show('done');
- if(done&&elapsed<2100){
+ if(done)confetti(elapsed);
+}
+function confetti(elapsed){
+ if(elapsed<2100){
   for(let i=0;i<44;i++){
    const x=(i*163+Math.sin(elapsed*.004+i)*22)%390;
    const y=(elapsed*(.38+(i%7)*.045)-i*10);
@@ -534,11 +628,199 @@ function draw(time){
  lastDraw=time;
  const elapsed=time-startTime;
  action.clearRect(0,0,390,height);
+ if(phase==='orders'||phase==='served'){
+  animateOrders(time);
+  if(phase==='served')confetti(elapsed);
+  return;
+ }
  const pose=drawClass(time,elapsed);
  if(phase==='share'||phase==='done')distribute(elapsed,pose.locations);
  else if(phase!=='choose')drawRoll(time,elapsed,pose);
 }
 requestAnimationFrame(draw);
+
+</script>
+<script>
+let requestMode = true;
+const names = ['Sofía','Yuki','Ama','Leo','Asha','Lucas','Sol'];
+const cheers = ['¡Gracias!', '¡Qué rico!', '¡Genial!', '¡Yupi!', '¡Me gusta!', '¡Gracias!', '¡Delicioso!'];
+let orders = [];
+let selected = null;
+let drag = null;
+let served = 0;
+const desks = byId('desks');
+const snacks = byId('snacks');
+
+function chooseMode(requests) {
+  requestMode = requests;
+  byId('requests').setAttribute('aria-pressed', requests);
+  byId('free').setAttribute('aria-pressed', !requests);
+  chime([550, 660]);
+}
+byId('requests').onclick = () => chooseMode(true);
+byId('free').onclick = () => chooseMode(false);
+
+function shuffle(list) {
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+}
+
+function clearOrders() {
+  cancelDrag();
+  selected = null;
+  orders = [];
+  served = 0;
+  desks.textContent = '';
+  snacks.textContent = '';
+}
+
+function addOrder(id, key) {
+  const card = document.createElement('button');
+  card.className = 'desk';
+  card.style.setProperty('--desk', colors[id % colors.length]);
+  card.setAttribute('aria-label', names[id] + ' pide ' + foods[key]);
+  const bubble = document.createElement('span');
+  bubble.className = 'bubble';
+  bubble.append(images[key].cloneNode());
+  const avatar = document.createElement('canvas');
+  avatar.width = 300;
+  avatar.height = 334;
+  const label = document.createElement('strong');
+  label.textContent = names[id];
+  card.append(bubble, avatar, label);
+  const order = {id, key, card, bubble, context: avatar.getContext('2d'), delivered: false};
+  card.onclick = () => {
+    if (selected) deliver(order, selected);
+    else byId('hint').textContent = names[id] + ' pide ' + foods[key].toLowerCase();
+  };
+  desks.append(card);
+  orders.push(order);
+}
+
+function makeOrders() {
+  clearOrders();
+  const classmates = shuffle(peers.slice());
+  if (result === 6) classmates.push(6);
+  const menu = shuffle(Object.keys(foods)).slice(0, result <= 2 ? 4 : 8);
+  desks.dataset.count = result;
+  for (let i = 0; i < result; i++) addOrder(classmates[i], menu[i]);
+  for (const key of shuffle(menu)) {
+    const choice = document.createElement('button');
+    choice.dataset.key = key;
+    choice.setAttribute('aria-pressed', 'false');
+    const icon = images[key].cloneNode();
+    icon.draggable = false;
+    choice.append(icon);
+    choice.onpointerdown = event => startDrag(event, choice);
+    choice.onclick = event => {
+      // Pointer taps are handled on release, keyboard and assistive clicks here.
+      if (event.detail === 0) selectSnack(choice);
+    };
+    snacks.append(choice);
+  }
+  byId('hint').textContent = 'Arrastra el snack a quien lo pidió';
+  updateProgress();
+}
+
+function updateProgress() {
+  byId('message').textContent = 'Pedidos · ' + served + ' de ' + result;
+}
+
+function selectSnack(choice) {
+  if (selected) selected.setAttribute('aria-pressed', 'false');
+  selected = choice;
+  if (choice) {
+    choice.setAttribute('aria-pressed', 'true');
+    byId('hint').textContent = 'Ahora toca a quien lo pidió';
+  }
+}
+
+function deliver(order, choice) {
+  if (phase !== 'orders' || order.delivered || choice.disabled) return;
+  if (choice.dataset.key !== order.key) {
+    selectSnack(null);
+    byId('hint').textContent = '¡Otra vez! Mira la burbuja de ' + names[order.id];
+    order.bubble.classList.remove('retry');
+    void order.bubble.offsetWidth;
+    order.bubble.classList.add('retry');
+    chime([390, 440]);
+    return;
+  }
+  order.delivered = true;
+  order.at = performance.now();
+  order.card.classList.add('happy');
+  order.card.disabled = true;
+  order.card.setAttribute('aria-label', names[order.id] + ' recibió ' + foods[order.key]);
+  order.bubble.textContent = cheers[order.id];
+  const plate = images[order.key].cloneNode();
+  plate.className = 'plate';
+  order.card.append(plate);
+  selectSnack(null);
+  choice.disabled = true;
+  served++;
+  updateProgress();
+  byId('hint').textContent = '¡Muy bien! ' + names[order.id] + ' te da las gracias';
+  chime([523, 660, 784]);
+  if (served === result) show('served');
+}
+
+function startDrag(event, choice) {
+  if (drag || event.button !== 0 || phase !== 'orders') return;
+  choice.setPointerCapture(event.pointerId);
+  drag = {pointer: event.pointerId, choice, x: event.clientX, y: event.clientY};
+}
+function targetAt(event) {
+  const hit = document.elementFromPoint(event.clientX, event.clientY);
+  return hit && orders.find(order => !order.delivered && order.card.contains(hit));
+}
+function cancelDrag() {
+  if (!drag) return;
+  if (drag.icon) drag.icon.remove();
+  if (drag.hover) drag.hover.card.classList.remove('hover');
+  drag = null;
+}
+snacks.onpointermove = event => {
+  if (!drag || drag.pointer !== event.pointerId) return;
+  if (!drag.icon) {
+    if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 8) return;
+    selectSnack(drag.choice);
+    drag.icon = images[drag.choice.dataset.key].cloneNode();
+    drag.icon.id = 'moving';
+    document.body.append(drag.icon);
+  }
+  drag.icon.style.left = event.clientX + 'px';
+  drag.icon.style.top = event.clientY + 'px';
+  const target = targetAt(event);
+  if (drag.hover) drag.hover.card.classList.remove('hover');
+  if (target) target.card.classList.add('hover');
+  drag.hover = target;
+};
+snacks.onpointerup = event => {
+  if (!drag || drag.pointer !== event.pointerId) return;
+  const {choice, icon} = drag;
+  const target = targetAt(event);
+  cancelDrag();
+  if (target) deliver(target, choice);
+  else if (!icon) selectSnack(choice);
+};
+snacks.onpointercancel = snacks.onlostpointercapture = event => {
+  if (drag && drag.pointer === event.pointerId) cancelDrag();
+};
+window.addEventListener('blur', cancelDrag);
+
+function animateOrders(time) {
+  for (const order of orders) {
+    const {id, context, delivered, at} = order;
+    const elapsed = time - at;
+    const clap = delivered && elapsed < 1500 ? .52 + .48 * Math.cos(elapsed / 55) : 0;
+    const bounce = delivered ? -10 * clap : 3 * Math.sin(time / 440 + id);
+    context.clearRect(0, 0, 300, 334);
+    child(context, id, 150, 141 + bounce, 2, 0, delivered, (time + id * 470) % 4100 < 110, clap);
+  }
+}
 
 </script>
 </html>
