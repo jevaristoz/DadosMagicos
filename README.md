@@ -1,6 +1,6 @@
 # Dados Mágicos 🎲 Las aventuras de Chispita
 
-[Jugar en el navegador](https://jevaristoz.github.io/DadosMagicos/?v=4) · [Descargar el APK 4.0 para Android](https://jevaristoz.github.io/DadosMagicos/DadosMagicos.apk?v=4)
+[Jugar en el navegador](https://jevaristoz.github.io/DadosMagicos/?v=5) · [Descargar el APK 4.1 para Android](https://jevaristoz.github.io/DadosMagicos/DadosMagicos.apk?v=5)
 
 Juego gratuito para una persona, pensado para niñas y niños de 6 a 10 años. Sin anuncios, compras ni límite de tiempo.
 
@@ -22,11 +22,13 @@ Selecciona **Juego libre** antes de tirar. Si sale un cuatro, pon cuatro snacks 
 
 El mismo APK funciona en teléfonos y tabletas Android 8.0 o posterior. Puedes girar la pantalla. Usa una versión reciente de Android System WebView. Una persona adulta debe abrir el APK y elegir **Instalar** o **Actualizar**. Si ya tienes el juego, conserva la instalación para mantener tus avances. En un iPad puedes jugar con el enlace al navegador.
 
-En la aplicación 4.0, toca **Actualizar** debajo de **¡A jugar!** para ver la versión instalada y la disponible. Cuando juegas, vuelve al inicio con la casita. Puedes consultar de nuevo en **Buscar actualizaciones**. La app revisa GitHub Pages al iniciar y permite jugar sin conexión.
+En la aplicación 4.1, toca **Actualizar** debajo de **¡A jugar!** para ver la versión instalada y la disponible. Cuando juegas, vuelve al inicio con la casita. Puedes consultar de nuevo en **Buscar actualizaciones**. La app revisa GitHub Pages al iniciar y permite jugar sin conexión.
 
 **Actualización automática** está desactivada inicialmente. Una persona adulta puede activarla en ese panel y autorizar la instalación desde Dados Mágicos en los ajustes de Android. El juego descargará las nuevas versiones al abrirlo, incluso con datos móviles. Comprueba el archivo, la versión y la firma antes de solicitar su instalación. Android puede pedir confirmación. También puedes dejar la opción desactivada y descargar las nuevas versiones con el navegador.
 
-Las versiones 2.0 y 3.0 muestran un aviso cuando se detecta una actualización. Para obtener el botón permanente por primera vez, instala la versión 4.0 desde el enlace superior.
+Si Android System WebView falla, la pantalla de respaldo permite reintentar, jugar en el navegador o consultar actualizaciones. El progreso del navegador y el de la aplicación se guardan por separado.
+
+Las versiones 2.0 y 3.0 muestran un aviso cuando se detecta una actualización. Para obtener el botón permanente por primera vez, instala la versión 4.1 desde el enlace superior.
 
 ## Créditos
 
