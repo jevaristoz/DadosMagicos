@@ -1,6 +1,6 @@
 # Dados Mágicos 🎲 Las aventuras de Chispita
 
-[Jugar en el navegador](https://jevaristoz.github.io/DadosMagicos/?v=3) · [Descargar el APK 3.0 para Android](https://jevaristoz.github.io/DadosMagicos/DadosMagicos.apk?v=3)
+[Jugar en el navegador](https://jevaristoz.github.io/DadosMagicos/?v=4) · [Descargar el APK 4.0 para Android](https://jevaristoz.github.io/DadosMagicos/DadosMagicos.apk?v=4)
 
 Juego gratuito para una persona, pensado para niñas y niños de 6 a 10 años. Sin anuncios, compras ni límite de tiempo.
 
@@ -20,7 +20,13 @@ Selecciona **Juego libre** antes de tirar. Si sale un cuatro, pon cuatro snacks 
 
 ## Instalación y actualizaciones
 
-Con ayuda de una persona adulta, descarga el APK en Android 8 o posterior y ábrelo. Elige **Instalar** o **Actualizar** si ya tienes el juego. Puedes jugar sin internet. A partir de la versión 2.0 la app consulta en GitHub Pages si hay una versión nueva al abrirla con conexión. Puedes elegir **Descargar** o **Después**.
+El mismo APK funciona en teléfonos y tabletas Android 8.0 o posterior. Puedes girar la pantalla. Usa una versión reciente de Android System WebView. Una persona adulta debe abrir el APK y elegir **Instalar** o **Actualizar**. Si ya tienes el juego, conserva la instalación para mantener tus avances. En un iPad puedes jugar con el enlace al navegador.
+
+En la aplicación 4.0, toca **Actualizar** debajo de **¡A jugar!** para ver la versión instalada y la disponible. Cuando juegas, vuelve al inicio con la casita. Puedes consultar de nuevo en **Buscar actualizaciones**. La app revisa GitHub Pages al iniciar y permite jugar sin conexión.
+
+**Actualización automática** está desactivada inicialmente. Una persona adulta puede activarla en ese panel y autorizar la instalación desde Dados Mágicos en los ajustes de Android. El juego descargará las nuevas versiones al abrirlo, incluso con datos móviles. Comprueba el archivo, la versión y la firma antes de solicitar su instalación. Android puede pedir confirmación. También puedes dejar la opción desactivada y descargar las nuevas versiones con el navegador.
+
+Las versiones 2.0 y 3.0 muestran un aviso cuando se detecta una actualización. Para obtener el botón permanente por primera vez, instala la versión 4.0 desde el enlace superior.
 
 ## Créditos
 
